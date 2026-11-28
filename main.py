@@ -6,14 +6,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, List
 
-# Добавляем src в sys.path, чтобы утилита запускалась из корня без установки пакета
+
 ROOT_DIR = Path(__file__).resolve().parent
 SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from textproc import TextAnalyzer, TextProcessor, __version__  # noqa: E402
-from textproc.factories import (  # noqa: E402
+from textproc import TextAnalyzer, TextProcessor, __version__  
+from textproc.factories import (  
     create_prefix_adder,
     create_replacer,
     create_word_filter,
