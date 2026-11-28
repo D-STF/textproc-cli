@@ -21,10 +21,10 @@ def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
     """Декоратор, считающий количество вызовов декорированной функции."""
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        wrapper.call_count += 1  # type: ignore[attr-defined]
+        wrapper.call_count += 1  
         return func(*args, **kwargs)
 
-    wrapper.call_count = 0  # type: ignore[attr-defined]
+    wrapper.call_count = 0  
     return wrapper
 
 
