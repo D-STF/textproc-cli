@@ -101,7 +101,7 @@ cd textproc-cli
 ```bash
 PYTHONPATH=src python -m unittest discover tests -v
 ```
-*(Для Windows PowerShell: `\$env:PYTHONPATH="src"; py -m unittest discover tests -v`)*
+*(Для Windows PowerShell: `$env:PYTHONPATH="src"; py -m unittest discover tests -v`)*
 
 ## Автор и репозиторий
 * **Автор:** <Беспутин Лев>
