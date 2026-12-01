@@ -30,12 +30,20 @@ def create_prefix_adder(prefix: str) -> Callable[[str], str]:
 def create_word_filter(min_length: int) -> Callable[[str], str]:
     """Возвращает функцию, удаляющую из текста все слова короче min_length."""
     def word_filter(text: str) -> str:
-        words = text.split()
-        filtered_words = [word for word in words if len(word) >= min_length]
-        return " ".join(filtered_words)
+        lines = text.splitlines()
+        result_lines = []
+        for line in lines:
+            words = line.split()
+            filtered_words = [word for word in words if len(word) >= min_length]
+            result_lines.append(" ".join(filtered_words))
+        result = "\n".join(result_lines)
+        if text.endswith("\n"):
+            result += "\n"
+        return result
 
     word_filter.__name__ = f"word_filter(min_len={min_length})"
     return word_filter
+
 
 
 def create_pipeline(funcs: Iterable[Callable[[str], str]]) -> Callable[[str], str]:
